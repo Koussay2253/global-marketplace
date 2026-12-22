@@ -1,6 +1,7 @@
-console.log("Welcome to Global Marketplace!");
+document.addEventListener("DOMContentLoaded", function () {
+  const button = document.querySelector("button");
 
-function searchProducts() {
-  let search = document.getElementById("search").value;
-  alert("Searching for: " + search);
-}
+  button.addEventListener("click", function () {
+    alert("Welcome to GLOBAL MARKET! 🌍");
+  });
+});
