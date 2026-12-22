@@ -7,18 +7,39 @@
 body {
   font-family: Arial, sans-serif;
   background: #f4f6f9;
-  color: #222;
+  text-align: center;
 }
 
-h1 {
-  background: #123b70;
+header {
+  background: #14213d;
   color: white;
-  text-align: center;
-  padding: 35px;
+  padding: 35px 15px;
 }
 
-p {
-  text-align: center;
-  margin-top: 30px;
-  font-size: 20px;
+header h1 {
+  font-size: 32px;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin-top: 12px;
+}
+
+main {
+  padding: 80px 20px;
+}
+
+main h2 {
+  color: #14213d;
+  margin-bottom: 20px;
+}
+
+button {
+  background: #fca311;
+  color: #14213d;
+  border: none;
+  padding: 15px 30px;
+  margin-top: 25px;
+  border-radius: 8px;
+  font-size: 16px;
 }
