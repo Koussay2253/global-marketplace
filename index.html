@@ -193,14 +193,76 @@ p.style.display=p.innerText.toLowerCase().includes(q)?"block":"none";
 </section>
 
 <script>
-function searchProducts() {
-  const q = document.getElementById('productSearch').value.trim();
-  alert(q ? 'Searching for: ' + q : 'Please enter a product name');
-}
+document.addEventListener("DOMContentLoaded", function () {
 
-function filterCategory(category) {
-  alert('Selected category: ' + category);
-}
+  const searchInput = document.getElementById("productSearch");
+
+  const products = document.querySelectorAll(
+    "#market-search ~ section div > div"
+  );
+
+  let activeCategory = "All";
+
+  const categoryWords = {
+    Electronics: /smartphone|watch|headphones|phone|laptop|electronics/i,
+    Fashion: /shirt|shoes|dress|fashion|clothes|bag/i,
+    Home: /home|furniture|chair|table|sofa|kitchen/i,
+    Cars: /car|vehicle|auto|motor/i,
+    Sports: /sport|football|ball|fitness|gym/i,
+    All: /.*/
+  };
+
+  let message = document.getElementById("searchMessage");
+
+  if (!message) {
+    message = document.createElement("p");
+    message.id = "searchMessage";
+    document.getElementById("market-search")
+      ?.appendChild(message);
+  }
+
+  function updateProducts() {
+    const query = searchInput
+      ? searchInput.value.toLowerCase().trim()
+      : "";
+
+    let visibleCount = 0;
+
+    products.forEach(function (product) {
+      const text = product.textContent.toLowerCase();
+
+      const matchesSearch = text.includes(query);
+
+      const matchesCategory =
+        activeCategory === "All" ||
+        categoryWords[activeCategory].test(text);
+
+      const show = matchesSearch && matchesCategory;
+
+      product.style.display = show ? "" : "none";
+
+      if (show) visibleCount++;
+    });
+
+    message.textContent = visibleCount +
+      " products found";
+  }
+
+  window.searchProducts = updateProducts;
+
+  window.filterCategory = function (category) {
+    activeCategory = category;
+    updateProducts();
+  };
+
+  if (searchInput) {
+    searchInput.addEventListener("input", updateProducts);
+  }
+
+  updateProducts();
+
+});
 </script>
+
 </body>
 </html>
