@@ -1,119 +1,101 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GLOBAL MARKET PLACE</title>
-
+<title>GLOBAL MARKET</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f7fb;color:#17243b}
-header{background:#101d36;color:white;padding:20px 5%}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:bold;color:#ff9d28}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:#ff9d28}
-.hero{background:linear-gradient(120deg,#101d36,#244c79);color:white;padding:65px 6%;text-align:center}
-.hero h1{font-size:36px;margin-bottom:15px}
-.hero p{margin-bottom:22px;color:#e0e8f3}
-.btn{background:#ff9d28;color:#101d36;border:0;padding:12px 20px;border-radius:6px;font-weight:bold;cursor:pointer}
-.btn:hover{background:#ffb653}
-section{padding:35px 5%}
-.section-title{font-size:25px;margin-bottom:20px}
-.search{display:flex;gap:8px;max-width:650px;margin:20px auto}
-.search input{flex:1;min-width:0;padding:13px;border:1px solid #ddd;border-radius:6px}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.cat{padding:10px 16px;border:1px solid #dce2eb;background:white;border-radius:20px;cursor:pointer}
-.cat.active,.cat:hover{background:#101d36;color:white}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px #17243b12}
-.product img{width:100%;height:175px;object-fit:cover}
-.product-info{padding:15px}
-.product-info h3{font-size:17px;margin-bottom:9px}
-.price{color:#e77c12;font-size:20px;font-weight:bold;margin:10px 0}
-.product-info button{width:100%;margin-top:8px}
-.panel{background:white;padding:22px;border-radius:10px;max-width:700px;box-shadow:0 3px 14px #17243b12}
-.field{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #d5dce6;border-radius:6px}
-label{font-weight:bold;font-size:14px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
-footer{background:#101d36;color:white;padding:30px 5%;text-align:center}
-footer p{margin:10px}
-.small{color:#68758a;font-size:13px}
-.hidden{display:none}
-.badge{background:#ff9d28;color:#101d36;border-radius:20px;padding:3px 8px;font-size:12px}
-button:disabled{opacity:.5;cursor:not-allowed}
-@media(max-width:600px){
-.hero h1{font-size:27px}
-header{padding:16px 4%}
-nav{gap:12px}
-section{padding:28px 4%}
-}
+body{font-family:Arial,sans-serif;background:#f4f6fa;color:#17243b}
+header{background:#101d36;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:24px;font-weight:bold;color:#ff9d32}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
+button{border:0;border-radius:7px;padding:11px 16px;background:#ff922e;color:#101d36;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
+.hero{background:linear-gradient(120deg,#101d36,#1b416e);color:white;padding:55px 6%;text-align:center}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero p{margin-bottom:22px;color:#e3eaf5}
+main{max-width:1150px;margin:auto;padding:25px 16px}
+.section{background:white;padding:22px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 14px #14213d0c}
+h2{margin-bottom:17px;color:#142542}
+.tools{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.product{border:1px solid #e3e7ee;border-radius:10px;overflow:hidden;background:white}
+.product img{width:100%;height:170px;object-fit:cover;background:#edf0f5}
+.product-info{padding:14px}
+.product-info h3{margin-bottom:8px}
+.price{color:#e77918;font-size:20px;font-weight:bold;margin:9px 0}
+.muted{color:#718096;font-size:13px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hidden{display:none!important}
+.notice{padding:12px;border-radius:8px;background:#fff3df;color:#70420c;margin:12px 0}
+.success{background:#e4f7e9;color:#17652e}
+.danger{background:#ffe9e9;color:#9d2222}
+footer{background:#101d36;color:white;text-align:center;padding:28px;margin-top:30px}
+@media(max-width:600px){.hero h1{font-size:27px}.tools{grid-template-columns:1fr}header{justify-content:center;text-align:center}}
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="top">
 <div class="logo">🌍 GLOBAL MARKET</div>
-<div>
-<button class="btn" onclick="showSection('cart')">
-🛒 Cart <span id="cartCount">0</span>
-</button>
-</div>
-</div>
-
 <nav>
 <a href="#home">Home</a>
 <a href="#products">Products</a>
 <a href="#sell">Sell</a>
-<a href="#orders" onclick="showSection('orders')">My Orders</a>
-<a href="#account" onclick="showSection('account')">My Account</a>
-<a href="#contact">Contact</a>
+<a href="#cart">Cart</a>
+<a href="#account">My Account</a>
 </nav>
 </header>
 
-<div id="home" class="hero">
-<h1>WELCOME TO GLOBAL MARKET</h1>
-<p>Your World. Your Marketplace.</p>
-<p>Discover products. Shop worldwide. Sell to the world.</p>
-<a href="#products"><button class="btn">Explore Products</button></a>
-</div>
-
-<section>
-<div class="search">
-<input id="searchInput" type="search" placeholder="Search for anything...">
-<button class="btn" onclick="renderProducts()">Search</button>
-</div>
+<section class="hero" id="home">
+<h1>Your World. Your Marketplace.</h1>
+<p>Buy and sell products from around the world.</p>
+<a href="#products"><button>Explore Products</button></a>
 </section>
 
-<section id="products">
-<h2 class="section-title">Discover Products</h2>
+<main>
 
-<div class="categories">
-<button class="cat active" onclick="filterCategory('All',this)">All</button>
-<button class="cat" onclick="filterCategory('Electronics',this)">Electronics</button>
-<button class="cat" onclick="filterCategory('Fashion',this)">Fashion</button>
-<button class="cat" onclick="filterCategory('Home',this)">Home</button>
-<button class="cat" onclick="filterCategory('Beauty',this)">Beauty</button>
-<button class="cat" onclick="filterCategory('Sports',this)">Sports</button>
+<section class="section" id="account">
+<h2>My Account</h2>
+<div id="accountStatus" class="notice">You are not logged in.</div>
+
+<div id="authForms">
+<div class="form-grid">
+<div>
+<h3>Create Account</h3>
+<input id="signupName" placeholder="Full name">
+<input id="signupEmail" type="email" placeholder="Email address">
+<input id="signupPassword" type="password" placeholder="Password (6 characters minimum)">
+<select id="signupRole">
+<option value="buyer">Buyer</option>
+<option value="seller">Seller</option>
+</select>
+<button onclick="signUp()">Create Account</button>
 </div>
-
-<div class="products" id="productList"></div>
-<p id="emptyProducts" class="small hidden">No products found.</p>
+<div>
+<h3>Login</h3>
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="signIn()">Login</button>
+</div>
+</div>
+</div>
+<button id="logoutBtn" class="hidden" onclick="signOut()">Logout</button>
+<div id="message"></div>
 </section>
 
-<section id="sell">
-<h2 class="section-title">Sell Your Products</h2>
-<div class="panel">
-<p>Start selling and reach customers around the world.</p>
-<form id="sellForm">
-<label>Product Name</label>
-<input class="field" id="productName" required maxlength="70" placeholder="Enter product name">
-
-<label>Category</label>
-<select class="field" id="productCategory">
+<section class="section" id="products">
+<h2>Explore Products</h2>
+<div class="tools">
+<input id="search" placeholder="Search for anything..." oninput="renderProducts()">
+<select id="category" onchange="renderProducts()">
+<option value="All">All Categories</option>
 <option>Electronics</option>
 <option>Fashion</option>
 <option>Home</option>
@@ -121,297 +103,347 @@ section{padding:28px 4%}
 <option>Sports</option>
 <option>Other</option>
 </select>
-
-<label>Price (USD)</label>
-<input class="field" id="productPrice" type="number" min="0.01" max="1000000" step="0.01" required placeholder="Example: 25">
-
-<label>Image URL (optional)</label>
-<input class="field" id="productImage" type="url" placeholder="https://example.com/image.jpg">
-
-<button class="btn" type="submit">Publish Product</button>
-</form>
-<p class="small">Demo: products are saved in this browser only. Real marketplace publishing requires a server.</p>
+</div>
+<div id="productList" class="products">
+<p>Loading products...</p>
 </div>
 </section>
 
-<section id="cart">
-<h2 class="section-title">Shopping Cart 🛒</h2>
-<div class="panel">
-<div id="cartItems"></div>
-<h3 style="margin-top:20px">Total: $<span id="cartTotal">0.00</span></h3>
-<button class="btn" style="margin-top:15px" onclick="checkout()">Place Demo Order</button>
-<p class="small" style="margin-top:12px">No real payment is collected in this demonstration.</p>
-</div>
+<section class="section" id="sell">
+<h2>Sell Your Product</h2>
+<p class="muted">You must log in to publish a product.</p>
+<input id="productName" placeholder="Product name">
+<select id="productCategory">
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Home</option>
+<option>Beauty</option>
+<option>Sports</option>
+<option>Other</option>
+</select>
+<input id="productPrice" type="number" min="0.01" step="0.01" placeholder="Price">
+<input id="productImage" type="url" placeholder="Image URL (optional)">
+<textarea id="productDescription" rows="4" placeholder="Product description"></textarea>
+<button onclick="addProduct()">Publish Product</button>
+<div id="sellMessage"></div>
 </section>
 
-<section id="orders">
-<h2 class="section-title">My Orders</h2>
-<div class="panel" id="orderList">
-<p>No orders yet.</p>
-</div>
+<section class="section" id="cart">
+<h2>Shopping Cart</h2>
+<div id="cartList"></div>
+<h3 id="cartTotal">Total: $0.00</h3>
+<p class="muted">This is a shopping cart preview. Online payment is not connected yet.</p>
 </section>
 
-<section id="account">
-<h2 class="section-title">My Account</h2>
-<div class="panel">
-<h3>Welcome to Global Market</h3>
-<p style="margin:12px 0">Your personal shopping space.</p>
-<label>Your Name</label>
-<input class="field" id="accountName" placeholder="Enter your name">
-<label>Your Email</label>
-<input class="field" id="accountEmail" type="email" placeholder="Enter your email">
-<button class="btn" onclick="saveAccount()">Save Information</button>
-<p class="small" style="margin-top:12px">Demo profile only. This is not secure account registration.</p>
-</div>
+<section class="section">
+<h2>About GLOBAL MARKET</h2>
+<p>GLOBAL MARKET is a worldwide marketplace concept connecting buyers and sellers. Discover products, publish listings and explore opportunities around the world.</p>
 </section>
 
-<section id="contact">
-<h2 class="section-title">Contact Us</h2>
-<div class="panel">
-<p>Have a question? We are here to help.</p>
-<form onsubmit="sendMessage(event)">
-<label>Your Name</label>
-<input class="field" id="contactName" required placeholder="Your name">
-<label>Your Email</label>
-<input class="field" id="contactEmail" type="email" required placeholder="Your email">
-<label>Message</label>
-<textarea class="field" id="contactMessage" rows="4" required placeholder="Write your message"></textarea>
-<button class="btn" type="submit">Send Message</button>
-</form>
-<p class="small">Contact form demonstration. Messages are not sent to a server yet.</p>
-</div>
-</section>
+</main>
 
 <footer>
-<h2>🌍 GLOBAL MARKET PLACE</h2>
+<h3>🌍 GLOBAL MARKET</h3>
 <p>Your World. Your Marketplace.</p>
-<p>Buy Worldwide. Sell Worldwide.</p>
-<p>© 2026 Global Market. All Rights Reserved.</p>
+<p class="muted">© 2026 GLOBAL MARKET</p>
 </footer>
 
 <script>
-const defaultProducts=[
-{id:1,name:"Wireless Headphones",category:"Electronics",price:35,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
-{id:2,name:"Smart Watch",category:"Electronics",price:49,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
-{id:3,name:"Modern Shoes",category:"Fashion",price:45,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
-{id:4,name:"Travel Backpack",category:"Fashion",price:29,image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
-{id:5,name:"Home Decoration",category:"Home",price:25,image:"https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=600"},
-{id:6,name:"Sports Equipment",category:"Sports",price:39,image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"},
-{id:7,name:"Beauty Products",category:"Beauty",price:19,image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600"},
-{id:8,name:"Digital Camera",category:"Electronics",price:120,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600"}
-];
+// ضع بيانات مشروعك هنا
+const SUPABASE_URL = "PASTE_YOUR_API_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 
-function load(key,fallback){
-try{
-const value=JSON.parse(localStorage.getItem(key));
-return value===null?fallback:value;
-}catch(e){return fallback}
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let products = [];
+let cart = JSON.parse(localStorage.getItem("globalMarketCart") || "[]");
+
+function message(text, type="notice", target="message"){
+ const el=document.getElementById(target);
+ el.className="notice "+(type==="success"?"success":type==="danger"?"danger":"");
+ el.textContent=text;
 }
 
-let products=load("gm_products",defaultProducts);
-let cart=load("gm_cart",[]);
-let orders=load("gm_orders",[]);
-let activeCategory="All";
+async function signUp(){
+ const name=document.getElementById("signupName").value.trim();
+ const email=document.getElementById("signupEmail").value.trim();
+ const password=document.getElementById("signupPassword").value;
+ const role=document.getElementById("signupRole").value;
 
-function save(key,value){
-localStorage.setItem(key,JSON.stringify(value));
+ if(!name||!email||password.length<6){
+  message("Enter your name, a valid email and a password of at least 6 characters.","danger");
+  return;
+ }
+
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{data:{full_name:name,role:role}}
+ });
+
+ if(error){message(error.message,"danger");return;}
+
+ if(data.user && data.session){
+  await saveProfile(name,role);
+  message("Account created successfully!","success");
+ }else{
+  message("Check your email to confirm your account, then log in.","success");
+ }
+ await refreshAccount();
 }
 
-function safe(text){
-return String(text).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[c]);
+async function signIn(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){message(error.message,"danger");return;}
+
+ message("Welcome back! Login successful.","success");
+ await refreshAccount();
+}
+
+async function signOut(){
+ const {error}=await db.auth.signOut();
+ if(error){message(error.message,"danger");return;}
+ currentUser=null;
+ await refreshAccount();
+ message("You have logged out.","success");
+}
+
+async function saveProfile(name,role){
+ if(!currentUser)return;
+ const {error}=await db.from("profiles").upsert({
+  id:currentUser.id,
+  full_name:name,
+  role:role
+ });
+ if(error) console.error("Profile error:",error.message);
+}
+
+async function refreshAccount(){
+ const {data}=await db.auth.getUser();
+ currentUser=data.user||null;
+
+ document.getElementById("authForms").classList.toggle("hidden",!!currentUser);
+ document.getElementById("logoutBtn").classList.toggle("hidden",!currentUser);
+
+ if(currentUser){
+  document.getElementById("accountStatus").textContent=
+   "Logged in as: "+currentUser.email;
+ }else{
+  document.getElementById("accountStatus").textContent="You are not logged in.";
+ }
+}
+
+async function loadProducts(){
+ const {data,error}=await db.from("products")
+  .select("*")
+  .eq("status","active")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  document.getElementById("productList").textContent=
+   "Could not load products: "+error.message;
+  return;
+ }
+ products=data||[];
+ renderProducts();
 }
 
 function renderProducts(){
-const query=document.getElementById("searchInput").value.toLowerCase().trim();
-const list=products.filter(p=>
-(activeCategory==="All"||p.category===activeCategory)&&
-p.name.toLowerCase().includes(query)
-);
-const area=document.getElementById("productList");
-area.innerHTML="";
-document.getElementById("emptyProducts").classList.toggle("hidden",list.length!==0);
+ const search=document.getElementById("search").value.toLowerCase();
+ const category=document.getElementById("category").value;
+ const list=document.getElementById("productList");
 
-list.forEach(p=>{
-const card=document.createElement("div");
-card.className="product";
-card.innerHTML=`
-<img src="${safe(p.image)}" alt="${safe(p.name)}" onerror="this.src='https://placehold.co/600x400?text=Product'">
-<div class="product-info">
-<h3>${safe(p.name)}</h3>
-<p class="small">${safe(p.category)}</p>
-<div class="price">$${Number(p.price).toFixed(2)}</div>
-<button class="btn" onclick="addToCart(${Number(p.id)})">Add to Cart</button>
-</div>`;
-area.appendChild(card);
-});
+ const filtered=products.filter(p=>
+  (p.name||"").toLowerCase().includes(search) &&
+  (category==="All"||p.category===category)
+ );
+
+ if(!filtered.length){
+  list.innerHTML="<p>No products found. Try another search.</p>";
+  return;
+ }
+
+ list.innerHTML="";
+ filtered.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="product";
+
+  const img=document.createElement("img");
+  img.src=p.image_url||"https://placehold.co/500x350?text=GLOBAL+MARKET";
+  img.alt=p.name||"Product";
+  img.onerror=()=>{img.src="https://placehold.co/500x350?text=Product";};
+
+  const info=document.createElement("div");
+  info.className="product-info";
+
+  const title=document.createElement("h3");
+  title.textContent=p.name;
+
+  const cat=document.createElement("p");
+  cat.className="muted";
+  cat.textContent=p.category;
+
+  const price=document.createElement("p");
+  price.className="price";
+  price.textContent="$"+Number(p.price).toFixed(2);
+
+  const desc=document.createElement("p");
+  desc.textContent=p.description||"No description provided.";
+
+  const add=document.createElement("button");
+  add.textContent="Add to Cart";
+  add.onclick=()=>addToCart(p);
+
+  info.append(title,cat,price,desc,add);
+
+  if(currentUser && currentUser.id===p.seller_id){
+   const remove=document.createElement("button");
+   remove.textContent="Delete My Product";
+   remove.style.marginLeft="6px";
+   remove.onclick=()=>deleteProduct(p.id);
+   info.appendChild(remove);
+  }
+
+  card.append(img,info);
+  list.appendChild(card);
+ });
 }
 
-function filterCategory(category,button){
-activeCategory=category;
-document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-renderProducts();
+async function addProduct(){
+ if(!currentUser){
+  message("Please log in before publishing a product.","danger","sellMessage");
+  return;
+ }
+
+ const name=document.getElementById("productName").value.trim();
+ const category=document.getElementById("productCategory").value;
+ const price=Number(document.getElementById("productPrice").value);
+ const image=document.getElementById("productImage").value.trim();
+ const description=document.getElementById("productDescription").value.trim();
+
+ if(!name||!Number.isFinite(price)||price<=0){
+  message("Enter a product name and a valid price.","danger","sellMessage");
+  return;
+ }
+
+ const {error}=await db.from("products").insert({
+  seller_id:currentUser.id,
+  name,category,price,
+  image_url:image||null,
+  description,
+  status:"active"
+ });
+
+ if(error){
+  message(error.message,"danger","sellMessage");
+  return;
+ }
+
+ document.getElementById("productName").value="";
+ document.getElementById("productPrice").value="";
+ document.getElementById("productImage").value="";
+ document.getElementById("productDescription").value="";
+
+ message("Your product has been published!","success","sellMessage");
+ await loadProducts();
 }
 
-function addToCart(id){
-const p=products.find(x=>x.id===id);
-if(!p)return;
-const item=cart.find(x=>x.id===id);
-if(item)item.quantity++;
-else cart.push({...p,quantity:1});
-save("gm_cart",cart);
-renderCart();
-alert("Product added to cart!");
+async function deleteProduct(id){
+ if(!confirm("Are you sure you want to delete this product?"))return;
+
+ const {error}=await db.from("products")
+  .delete().eq("id",id).eq("seller_id",currentUser.id);
+
+ if(error){alert(error.message);return;}
+ await loadProducts();
+}
+
+function addToCart(product){
+ const item=cart.find(x=>x.id===product.id);
+ if(item)item.quantity++;
+ else cart.push({
+  id:product.id,
+  name:product.name,
+  price:Number(product.price),
+  quantity:1
+ });
+ saveCart();
+}
+
+function saveCart(){
+ localStorage.setItem("globalMarketCart",JSON.stringify(cart));
+ renderCart();
+}
+
+function changeQuantity(id,change){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.quantity+=change;
+ cart=cart.filter(x=>x.quantity>0);
+ saveCart();
+}
+
+function removeFromCart(id){
+ cart=cart.filter(x=>x.id!==id);
+ saveCart();
 }
 
 function renderCart(){
-const area=document.getElementById("cartItems");
-area.innerHTML="";
-let total=0;
-let count=0;
+ const list=document.getElementById("cartList");
+ list.innerHTML="";
+ let total=0;
 
-if(cart.length===0){
-area.innerHTML="<p>Your cart is empty.</p>";
+ if(!cart.length){
+  list.textContent="Your cart is empty.";
+ }else{
+  cart.forEach(item=>{
+   total+=item.price*item.quantity;
+   const row=document.createElement("div");
+   row.className="section";
+
+   const name=document.createElement("strong");
+   name.textContent=item.name+" — $"+item.price.toFixed(2);
+
+   const qty=document.createElement("p");
+   qty.textContent="Quantity: "+item.quantity;
+
+   const minus=document.createElement("button");
+   minus.textContent="-";
+   minus.onclick=()=>changeQuantity(item.id,-1);
+
+   const plus=document.createElement("button");
+   plus.textContent="+";
+   plus.onclick=()=>changeQuantity(item.id,1);
+
+   const remove=document.createElement("button");
+   remove.textContent="Remove";
+   remove.onclick=()=>removeFromCart(item.id);
+
+   row.append(name,qty,minus,plus,remove);
+   list.appendChild(row);
+  });
+ }
+
+ document.getElementById("cartTotal").textContent="Total: $"+total.toFixed(2);
 }
 
-cart.forEach(item=>{
-total+=Number(item.price)*item.quantity;
-count+=item.quantity;
-const row=document.createElement("div");
-row.className="cart-item";
-row.innerHTML=`
-<div><strong>${safe(item.name)}</strong><br>
-<span class="small">$${Number(item.price).toFixed(2)} × ${item.quantity}</span></div>
-<div>
-<button class="cat" onclick="changeQuantity(${item.id},-1)">−</button>
-<button class="cat" onclick="changeQuantity(${item.id},1)">+</button>
-<button class="cat" onclick="removeItem(${item.id})">Remove</button>
-</div>`;
-area.appendChild(row);
+async function startApp(){
+ await refreshAccount();
+ await loadProducts();
+ renderCart();
+}
+
+db.auth.onAuthStateChange(()=>{
+ setTimeout(async()=>{
+  await refreshAccount();
+  await loadProducts();
+ },0);
 });
 
-document.getElementById("cartTotal").textContent=total.toFixed(2);
-document.getElementById("cartCount").textContent=count;
-}
-
-function changeQuantity(id,amount){
-const item=cart.find(x=>x.id===id);
-if(!item)return;
-item.quantity+=amount;
-if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
-save("gm_cart",cart);
-renderCart();
-}
-
-function removeItem(id){
-cart=cart.filter(x=>x.id!==id);
-save("gm_cart",cart);
-renderCart();
-}
-
-function checkout(){
-if(cart.length===0){
-alert("Your cart is empty.");
-return;
-}
-const total=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
-orders.push({
-id:Date.now(),
-date:new Date().toLocaleDateString(),
-items:cart.map(p=>({...p})),
-total:total
-});
-save("gm_orders",orders);
-cart=[];
-save("gm_cart",cart);
-renderCart();
-renderOrders();
-alert("Demo order created successfully!");
-}
-
-function renderOrders(){
-const area=document.getElementById("orderList");
-if(orders.length===0){
-area.innerHTML="<p>No orders yet.</p>";
-return;
-}
-area.innerHTML="";
-orders.forEach(order=>{
-const div=document.createElement("div");
-div.className="cart-item";
-div.innerHTML=`
-<div><strong>Order #${order.id}</strong><br>
-<span class="small">${safe(order.date)}</span></div>
-<strong>$${Number(order.total).toFixed(2)}</strong>`;
-area.appendChild(div);
-});
-}
-
-document.getElementById("sellForm").addEventListener("submit",function(e){
-e.preventDefault();
-const name=document.getElementById("productName").value.trim();
-const category=document.getElementById("productCategory").value;
-const price=Number(document.getElementById("productPrice").value);
-let image=document.getElementById("productImage").value.trim();
-
-if(!name||!Number.isFinite(price)||price<=0){
-alert("Please enter valid product details.");
-return;
-}
-if(!image)image="https://placehold.co/600x400?text=New+Product";
-
-products.unshift({
-id:Date.now(),
-name:name,
-category:category,
-price:price,
-image:image
-});
-save("gm_products",products);
-this.reset();
-activeCategory="All";
-document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
-document.querySelector(".cat").classList.add("active");
-renderProducts();
-alert("Your product was added to the demo store!");
-});
-
-function saveAccount(){
-const name=document.getElementById("accountName").value.trim();
-const email=document.getElementById("accountEmail").value.trim();
-if(!name||!email){
-alert("Please enter your name and email.");
-return;
-}
-save("gm_profile",{name,email});
-alert("Demo profile saved!");
-}
-
-function sendMessage(e){
-e.preventDefault();
-alert("Thank you! The contact form is ready for future server integration.");
-e.target.reset();
-}
-
-function showSection(id){
-const target=document.getElementById(id);
-if(target)target.scrollIntoView({behavior:"smooth"});
-}
-
-document.getElementById("searchInput").addEventListener("input",renderProducts);
-
-const profile=load("gm_profile",null);
-if(profile){
-document.getElementById("accountName").value=profile.name||"";
-document.getElementById("accountEmail").value=profile.email||"";
-}
-
-renderProducts();
-renderCart();
-renderOrders();
+startApp();
 </script>
-
 </body>
 </html>
