@@ -171,5 +171,36 @@ p.style.display=p.innerText.toLowerCase().includes(q)?"block":"none";
 
   </div>
 </section>
+  
+<section id="market-search" style="background:#14213d;padding:30px 15px;color:white;text-align:center;">
+  <h2>Explore Global Market</h2>
+  <p>Find millions of products around the world</p>
+
+  <div style="max-width:600px;margin:20px auto;display:flex;gap:8px;">
+    <input id="productSearch" type="search" placeholder="Search for products..." style="flex:1;min-width:0;padding:13px;border:0;border-radius:7px;">
+    <button onclick="searchProducts()" style="background:#f28c28;color:white;border:0;padding:13px;border-radius:7px;">Search</button>
+  </div>
+
+  <h3>Shop by Category</h3>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+    <button onclick="filterCategory('Electronics')">Electronics</button>
+    <button onclick="filterCategory('Fashion')">Fashion</button>
+    <button onclick="filterCategory('Home')">Home & Furniture</button>
+    <button onclick="filterCategory('Cars')">Cars</button>
+    <button onclick="filterCategory('Sports')">Sports</button>
+    <button onclick="filterCategory('All')">All Categories</button>
+  </div>
+</section>
+
+<script>
+function searchProducts() {
+  const q = document.getElementById('productSearch').value.trim();
+  alert(q ? 'Searching for: ' + q : 'Please enter a product name');
+}
+
+function filterCategory(category) {
+  alert('Selected category: ' + category);
+}
+</script>
 </body>
 </html>
