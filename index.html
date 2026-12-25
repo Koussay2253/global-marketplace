@@ -4,264 +4,461 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GLOBAL MARKET</title>
+
 <style>
+:root{
+  --navy:#101d36;
+  --blue:#203e68;
+  --orange:#ff8a24;
+  --light:#f5f7fb;
+  --white:#fff;
+  --text:#17243b;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f7fb;color:#17243b}
-header{background:#101d36;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#ff8a24}
-nav a{color:white;text-decoration:none;margin:0 8px;font-size:14px}
-.hero{background:linear-gradient(120deg,#101d36,#203e68);color:white;padding:65px 7%;text-align:center}
-.hero h1{font-size:38px;margin-bottom:15px}
-.hero h1 span{color:#ff922e}
-.hero p{font-size:17px;margin-bottom:25px;color:#e1e8f3}
-.btn{display:inline-block;background:#ff8a24;color:white;padding:13px 25px;border-radius:7px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
-.search{max-width:550px;margin:25px auto 0;display:flex;background:white;border-radius:8px;overflow:hidden}
-.search input{flex:1;padding:14px;border:0;outline:none;min-width:0}
-.search button{background:#ff8a24;color:white;border:0;padding:0 18px}
-section{padding:45px 6%}
-.heading{text-align:center;margin-bottom:28px}
-.heading h2{font-size:27px;color:#142542}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  background:var(--navy);color:white;padding:18px 6%;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:15px
+}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--orange)}
+.hero{
+  background:linear-gradient(120deg,var(--navy),var(--blue));
+  color:white;text-align:center;padding:55px 6%
+}
+.hero h1{font-size:36px;margin-bottom:14px}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#e1e8f3;line-height:1.6}
+.search{
+  display:flex;max-width:600px;margin:25px auto 0;
+  background:white;border-radius:8px;overflow:hidden
+}
+.search input{flex:1;min-width:0;padding:15px;border:0;outline:none}
+.search button,.primary{
+  background:var(--orange);color:white;border:0;
+  padding:13px 20px;font-weight:bold;border-radius:6px
+}
+section{padding:42px 6%}
+.heading{text-align:center;margin-bottom:25px}
+.heading h2{font-size:27px;color:var(--navy)}
 .heading p{color:#788397;margin-top:8px}
-.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:17px}
-.category,.product{background:white;padding:23px 15px;border-radius:12px;text-align:center;box-shadow:0 3px 14px #14254212}
-.category{font-weight:bold}
-.category .emoji{font-size:35px;display:block;margin-bottom:12px}
-.product{padding:15px;text-align:left}
-.product .photo{height:125px;background:#edf1f7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:55px;margin-bottom:15px}
+.categories{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+  gap:13px
+}
+.category{
+  background:white;border:2px solid transparent;border-radius:10px;
+  padding:18px 10px;text-align:center;font-weight:bold;color:var(--navy)
+}
+.category .emoji{display:block;font-size:32px;margin-bottom:9px}
+.category.active,.category:hover{border-color:var(--orange)}
+.toolbar{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;margin-bottom:20px
+}
+.toolbar select{padding:10px;border:1px solid #d8deea;border-radius:7px;background:white}
+.products{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:18px
+}
+.product{
+  background:white;border-radius:12px;padding:14px;
+  box-shadow:0 3px 14px #14254212
+}
+.photo{
+  height:145px;background:#edf1f7;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:65px;margin-bottom:13px
+}
 .product h3{font-size:17px;margin-bottom:8px}
-.price{color:#f07817;font-size:20px;font-weight:bold;margin-bottom:13px}
-.product button{width:100%;padding:10px;background:#142542;color:white;border:0;border-radius:6px}
-.seller{background:#142542;color:white;text-align:center;padding:45px 20px}
-.seller h2{font-size:27px;margin-bottom:12px}
-.seller p{margin-bottom:22px;color:#d9e1ee}
-footer{background:#0b1528;color:#dce3ed;text-align:center;padding:28px 15px}
-footer strong{color:#ff8a24}
+.product .description{font-size:13px;color:#788397;min-height:34px}
+.price{color:#ed7917;font-size:20px;font-weight:bold;margin:12px 0}
+.product-actions{display:flex;gap:8px}
+.product-actions button{
+  flex:1;padding:10px 5px;border:0;border-radius:6px;
+  background:var(--navy);color:white;font-size:13px
+}
+.product-actions .details{background:var(--orange)}
+.empty{text-align:center;padding:30px;color:#788397;grid-column:1/-1}
+.seller{
+  background:var(--navy);color:white;text-align:center;padding:45px 20px
+}
+.seller p{color:#d9e1ee;margin:12px 0 20px}
+footer{background:#0b1528;color:#dce3ed;text-align:center;padding:28px 15px;line-height:1.8}
+footer strong{color:var(--orange)}
+.modal{
+  display:none;position:fixed;inset:0;background:#0009;
+  z-index:10;align-items:center;justify-content:center;padding:15px
+}
+.modal.show{display:flex}
+.modal-box{
+  background:white;border-radius:12px;padding:22px;
+  width:100%;max-width:480px;max-height:90vh;overflow:auto
+}
+.modal-box h2{color:var(--navy);margin-bottom:15px}
+.modal-box input,.modal-box textarea,.modal-box select{
+  width:100%;padding:12px;margin:7px 0 14px;
+  border:1px solid #d8deea;border-radius:7px
+}
+.modal-box textarea{min-height:80px;resize:vertical}
+.modal-actions{display:flex;gap:10px;margin-top:12px}
+.modal-actions button{flex:1}
+.secondary{
+  background:#e9edf4;color:var(--navy);border:0;
+  padding:12px;border-radius:6px
+}
+.close{
+  float:right;border:0;background:#edf1f7;
+  padding:7px 11px;border-radius:6px
+}
+.cart-item{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:12px 0;border-bottom:1px solid #e5e9f0
+}
+.cart-item button{background:none;border:0;color:#d44}
+#cartCount{color:var(--orange);font-weight:bold}
 @media(max-width:600px){
-header{justify-content:center;text-align:center}
-nav{line-height:2}
-.hero h1{font-size:29px}
-section{padding:35px 5%}
+  header{justify-content:center;text-align:center}
+  nav{justify-content:center}
+  .hero h1{font-size:28px}
+  section{padding:32px 5%}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product{padding:10px}
+  .photo{height:110px;font-size:48px}
+  .product-actions{flex-direction:column}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">🌍 GLOBAL <span>MARKET</span></div>
-<nav>
-<a href="#">Home</a>
-<a href="#categories">Categories</a>
-<a href="#products">Products</a>
-<a href="#sell">Sell</a>
-</nav>
+  <div class="logo">🌍 GLOBAL <span>MARKET</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="#sell">Sell</a>
+    <a href="#" onclick="openCart();return false">Cart (<span id="cartCount">0</span>)</a>
+  </nav>
 </header>
 
-<div class="hero">
-<h1>Buy and Sell <span>Anything</span>, Anywhere</h1>
-<p>Your World. Your Marketplace. Discover products from around the world.</p>
-<a class="btn" href="#products">Explore Products</a>
-<div class="search">
-<input id="search" type="text" placeholder="Search for products...">
-<button onclick="searchProducts()">Search</button>
-</div>
+<div class="hero" id="home">
+  <h1>Buy and Sell <span>Anything</span>, Anywhere</h1>
+  <p>Your World. Your Marketplace. Discover products from around the world.</p>
+  <a class="primary" href="#products" style="display:inline-block;text-decoration:none;margin-top:22px">Explore Products</a>
+
+  <div class="search">
+    <input id="searchInput" type="search" placeholder="Search for any product...">
+    <button onclick="renderProducts()">Search</button>
+  </div>
 </div>
 
 <section id="categories">
-<div class="heading">
-<h2>Shop by Categories</h2>
-<p>Discover products in every category</p>
-</div>
-<div class="categories">
-<div class="category"><span class="emoji">📱</span>Electronics</div>
-<div class="category"><span class="emoji">👕</span>Fashion</div>
-<div class="category"><span class="emoji">🏠</span>Home & Living</div>
-<div class="category"><span class="emoji">💄</span>Beauty</div>
-<div class="category"><span class="emoji">⚽</span>Sports</div>
-<div class="category"><span class="emoji">🚗</span>Automotive</div>
-</div>
+  <div class="heading">
+    <h2>Shop by Categories</h2>
+    <p>Explore different categories from around the world</p>
+  </div>
+  <div class="categories" id="categoryList"></div>
 </section>
 
 <section id="products">
-<div class="heading">
-<h2>Featured Products</h2>
-<p>Explore our popular products</p>
-</div>
-<div class="products" id="product-list">
-<div class="product">
-<div class="photo">🎧</div>
-<h3>Wireless Headphones</h3>
-<div class="price">$25.00</div>
-<button onclick="buy()">View Product</button>
-</div>
-<div class="product">
-<div class="photo">⌚</div>
-<h3>Smart Watch</h3>
-<div class="price">$35.00</div>
-<button onclick="buy()">View Product</button>
-</div>
-<div class="product">
-<div class="photo">👟</div>
-<h3>Sports Shoes</h3>
-<div class="price">$40.00</div>
-<button onclick="buy()">View Product</button>
-</div>
-<div class="product">
-<div class="photo">📱</div>
-<h3>Smartphone</h3>
-<div class="price">$150.00</div>
-<button onclick="buy()">View Product</button>
-</div>
-</div>
+  <div class="heading">
+    <h2>Explore Products</h2>
+    <p>Discover products from our marketplace</p>
+  </div>
+
+  <div class="toolbar">
+    <span id="resultCount">Products</span>
+    <select id="sortSelect" onchange="renderProducts()">
+      <option value="default">Sort: Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="name">Name: A to Z</option>
+    </select>
+  </div>
+
+  <div class="products" id="productList"></div>
 </section>
 
 <div class="seller" id="sell">
-<h2>Start Selling Worldwide!</h2>
-<p>Join our marketplace and introduce your products to the world.</p>
-<button class="btn" onclick="seller()">Become a Seller</button>
+  <h2>Start Selling Worldwide!</h2>
+  <p>Introduce your products to customers around the world.</p>
+  <button class="primary" onclick="openSeller()">Become a Seller</button>
 </div>
 
 <footer>
-<p><strong>GLOBAL MARKET</strong></p>
-<p>Your World. Your Marketplace.</p>
-<p>© 2026 GLOBAL MARKET. All rights reserved.</p>
+  <p><strong>GLOBAL MARKET</strong></p>
+  <p>Your World. Your Marketplace.</p>
+  <p>© 2026 GLOBAL MARKET. All rights reserved.</p>
 </footer>
 
-<script>
-function buy(){
-alert("Welcome to GLOBAL MARKET! Product ordering will be available soon.");
-}
-function seller(){
-alert("Seller registration will be available soon.");
-}
-function searchProducts(){
-let q=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".product").forEach(p=>{
-p.style.display=p.innerText.toLowerCase().includes(q)?"block":"none";
-});
-}
-</script>
-  
-<section style="padding:30px 15px;background:#f4f6fa;color:#14213d;">
-  <h2 style="text-align:center;color:#14213d;">Featured Products</h2>
-  <p style="text-align:center;">Discover products from around the world</p>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;max-width:1000px;margin:auto;">
-
-    <div style="background:white;padding:12px;border-radius:12px;">
-      <img src="https://placehold.co/300x200?text=Smartphone" style="width:100%;border-radius:8px;">
-      <h3>Smartphone</h3>
-      <p>$199.00</p>
-      <button onclick="alert('Product details coming soon!')" style="background:#f28c28;color:white;border:0;padding:10px;border-radius:6px;">View Product</button>
-    </div>
-
-    <div style="background:white;padding:12px;border-radius:12px;">
-      <img src="https://placehold.co/300x200?text=Watch" style="width:100%;border-radius:8px;">
-      <h3>Smart Watch</h3>
-      <p>$49.00</p>
-      <button onclick="alert('Product details coming soon!')" style="background:#f28c28;color:white;border:0;padding:10px;border-radius:6px;">View Product</button>
-    </div>
-
-    <div style="background:white;padding:12px;border-radius:12px;">
-      <img src="https://placehold.co/300x200?text=Headphones" style="width:100%;border-radius:8px;">
-      <h3>Headphones</h3>
-      <p>$29.00</p>
-      <button onclick="alert('Product details coming soon!')" style="background:#f28c28;color:white;border:0;padding:10px;border-radius:6px;">View Product</button>
-    </div>
-
+<!-- Product details -->
+<div class="modal" id="productModal" onclick="outsideClose(event,'productModal')">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('productModal')">Close ✕</button>
+    <div id="productDetails"></div>
   </div>
-</section>
-  
-<section id="market-search" style="background:#14213d;padding:30px 15px;color:white;text-align:center;">
-  <h2>Explore Global Market</h2>
-  <p>Find millions of products around the world</p>
+</div>
 
-  <div style="max-width:600px;margin:20px auto;display:flex;gap:8px;">
-    <input id="productSearch" type="search" placeholder="Search for products..." style="flex:1;min-width:0;padding:13px;border:0;border-radius:7px;">
-    <button onclick="searchProducts()" style="background:#f28c28;color:white;border:0;padding:13px;border-radius:7px;">Search</button>
+<!-- Shopping cart -->
+<div class="modal" id="cartModal" onclick="outsideClose(event,'cartModal')">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('cartModal')">Close ✕</button>
+    <h2>My Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal" style="margin-top:18px">Total: $0.00</h3>
+    <button class="primary" style="width:100%;margin-top:15px" onclick="checkout()">Continue to Checkout</button>
   </div>
+</div>
 
-  <h3>Shop by Category</h3>
-  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
-    <button onclick="filterCategory('Electronics')">Electronics</button>
-    <button onclick="filterCategory('Fashion')">Fashion</button>
-    <button onclick="filterCategory('Home')">Home & Furniture</button>
-    <button onclick="filterCategory('Cars')">Cars</button>
-    <button onclick="filterCategory('Sports')">Sports</button>
-    <button onclick="filterCategory('All')">All Categories</button>
+<!-- Seller form -->
+<div class="modal" id="sellerModal" onclick="outsideClose(event,'sellerModal')">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('sellerModal')">Close ✕</button>
+    <h2>List a Product</h2>
+    <form id="sellerForm">
+      <label>Product name</label>
+      <input id="newName" required placeholder="Example: Laptop">
+
+      <label>Price in USD</label>
+      <input id="newPrice" type="number" min="0.01" step="0.01" required placeholder="Example: 100">
+
+      <label>Category</label>
+      <select id="newCategory">
+        <option>Electronics</option>
+        <option>Fashion</option>
+        <option>Home</option>
+        <option>Beauty</option>
+        <option>Sports</option>
+        <option>Automotive</option>
+        <option>Other</option>
+      </select>
+
+      <label>Product description</label>
+      <textarea id="newDescription" placeholder="Describe your product"></textarea>
+
+      <button class="primary" type="submit" style="width:100%">Add Product</button>
+    </form>
   </div>
-</section>
+</div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+const categories = [
+  {name:"All",emoji:"🌍"},
+  {name:"Electronics",emoji:"📱"},
+  {name:"Fashion",emoji:"👕"},
+  {name:"Home",emoji:"🏠"},
+  {name:"Beauty",emoji:"💄"},
+  {name:"Sports",emoji:"⚽"},
+  {name:"Automotive",emoji:"🚗"},
+  {name:"Other",emoji:"📦"}
+];
 
-  const searchInput = document.getElementById("productSearch");
+const products = [
+  {id:1,name:"Wireless Headphones",price:25,category:"Electronics",emoji:"🎧",description:"Enjoy clear sound and wireless listening."},
+  {id:2,name:"Smart Watch",price:35,category:"Electronics",emoji:"⌚",description:"A modern smartwatch for everyday use."},
+  {id:3,name:"Smartphone",price:150,category:"Electronics",emoji:"📱",description:"A smartphone for communication and entertainment."},
+  {id:4,name:"Laptop",price:450,category:"Electronics",emoji:"💻",description:"A laptop for work, study and entertainment."},
+  {id:5,name:"Sports Shoes",price:40,category:"Fashion",emoji:"👟",description:"Comfortable shoes for everyday activities."},
+  {id:6,name:"Classic T-Shirt",price:18,category:"Fashion",emoji:"👕",description:"A simple and comfortable everyday shirt."},
+  {id:7,name:"Travel Backpack",price:30,category:"Fashion",emoji:"🎒",description:"A practical bag for travel and daily use."},
+  {id:8,name:"Home Chair",price:55,category:"Home",emoji:"🪑",description:"A comfortable chair for your home."},
+  {id:9,name:"Table Lamp",price:22,category:"Home",emoji:"💡",description:"A useful lamp for your room or desk."},
+  {id:10,name:"Beauty Set",price:28,category:"Beauty",emoji:"💄",description:"A beauty product set for daily care."},
+  {id:11,name:"Football",price:20,category:"Sports",emoji:"⚽",description:"A football for training and recreation."},
+  {id:12,name:"Fitness Dumbbells",price:32,category:"Sports",emoji:"🏋️",description:"Exercise equipment for home workouts."},
+  {id:13,name:"Car Accessories",price:45,category:"Automotive",emoji:"🚘",description:"Useful accessories for your vehicle."},
+  {id:14,name:"Mountain Bicycle",price:180,category:"Sports",emoji:"🚲",description:"A bicycle for outdoor adventures."}
+];
 
-  const products = document.querySelectorAll(
-    "#market-search ~ section div > div"
-  );
+let activeCategory = "All";
+let cart = [];
 
-  let activeCategory = "All";
+function renderCategories(){
+  const list = document.getElementById("categoryList");
+  list.innerHTML = categories.map(c => `
+    <button class="category ${activeCategory===c.name?"active":""}"
+      onclick="selectCategory('${c.name}')">
+      <span class="emoji">${c.emoji}</span>${c.name}
+    </button>
+  `).join("");
+}
 
-  const categoryWords = {
-    Electronics: /smartphone|watch|headphones|phone|laptop|electronics/i,
-    Fashion: /shirt|shoes|dress|fashion|clothes|bag/i,
-    Home: /home|furniture|chair|table|sofa|kitchen/i,
-    Cars: /car|vehicle|auto|motor/i,
-    Sports: /sport|football|ball|fitness|gym/i,
-    All: /.*/
+function selectCategory(name){
+  activeCategory = name;
+  renderCategories();
+  renderProducts();
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function renderProducts(){
+  const query = document.getElementById("searchInput").value.toLowerCase().trim();
+  let list = products.filter(p => {
+    const matchesCategory = activeCategory==="All" || p.category===activeCategory;
+    const matchesSearch = (p.name+" "+p.category+" "+p.description).toLowerCase().includes(query);
+    return matchesCategory && matchesSearch;
+  });
+
+  const sort = document.getElementById("sortSelect").value;
+  if(sort==="low") list.sort((a,b)=>a.price-b.price);
+  if(sort==="high") list.sort((a,b)=>b.price-a.price);
+  if(sort==="name") list.sort((a,b)=>a.name.localeCompare(b.name));
+
+  document.getElementById("resultCount").textContent = list.length+" products found";
+
+  const container = document.getElementById("productList");
+  if(!list.length){
+    container.innerHTML='<div class="empty">No products found. Try another search.</div>';
+    return;
+  }
+
+  container.innerHTML = list.map(p => `
+    <div class="product">
+      <div class="photo">${p.emoji}</div>
+      <h3>${escapeHTML(p.name)}</h3>
+      <p class="description">${escapeHTML(p.description)}</p>
+      <div class="price">$${p.price.toFixed(2)}</div>
+      <div class="product-actions">
+        <button class="details" onclick="showDetails(${p.id})">View Product</button>
+        <button onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function showDetails(id){
+  const p = products.find(item=>item.id===id);
+  if(!p) return;
+
+  document.getElementById("productDetails").innerHTML = `
+    <div class="photo" style="font-size:85px">${p.emoji}</div>
+    <h2>${escapeHTML(p.name)}</h2>
+    <p>Category: ${escapeHTML(p.category)}</p>
+    <div class="price">$${p.price.toFixed(2)}</div>
+    <p>${escapeHTML(p.description)}</p>
+    <button class="primary" style="width:100%;margin-top:18px"
+      onclick="addToCart(${p.id});closeModal('productModal')">
+      Add to Cart
+    </button>
+  `;
+  document.getElementById("productModal").classList.add("show");
+}
+
+function addToCart(id){
+  const p = products.find(item=>item.id===id);
+  if(!p) return;
+  const existing = cart.find(item=>item.id===id);
+  if(existing) existing.quantity++;
+  else cart.push({...p,quantity:1});
+  updateCart();
+  alert(p.name+" added to your cart!");
+}
+
+function updateCart(){
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum,item)=>sum+item.quantity,0);
+
+  const container = document.getElementById("cartItems");
+  if(!cart.length){
+    container.innerHTML='<p class="empty">Your cart is empty.</p>';
+  }else{
+    container.innerHTML=cart.map(item=>`
+      <div class="cart-item">
+        <div>${item.emoji} ${escapeHTML(item.name)}<br>
+          $${item.price.toFixed(2)} × ${item.quantity}
+        </div>
+        <button onclick="removeFromCart(${item.id})">Remove</button>
+      </div>
+    `).join("");
+  }
+
+  const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+  document.getElementById("cartTotal").textContent="Total: $"+total.toFixed(2);
+}
+
+function removeFromCart(id){
+  cart=cart.filter(item=>item.id!==id);
+  updateCart();
+}
+
+function openCart(){
+  updateCart();
+  document.getElementById("cartModal").classList.add("show");
+}
+
+function checkout(){
+  if(!cart.length){
+    alert("Your shopping cart is empty.");
+    return;
+  }
+  alert("Checkout and secure payment will be added when the marketplace backend is ready. No payment has been made.");
+}
+
+function openSeller(){
+  document.getElementById("sellerModal").classList.add("show");
+}
+
+document.getElementById("sellerForm").addEventListener("submit",function(event){
+  event.preventDefault();
+
+  const name=document.getElementById("newName").value.trim();
+  const price=Number(document.getElementById("newPrice").value);
+  const category=document.getElementById("newCategory").value;
+  const description=document.getElementById("newDescription").value.trim();
+
+  if(!name || !Number.isFinite(price) || price<=0){
+    alert("Please enter a valid product name and price.");
+    return;
+  }
+
+  const emojiMap={
+    Electronics:"📱",Fashion:"👕",Home:"🏠",
+    Beauty:"💄",Sports:"⚽",Automotive:"🚗",Other:"📦"
   };
 
-  let message = document.getElementById("searchMessage");
+  products.unshift({
+    id:Date.now(),name,price,category,
+    emoji:emojiMap[category]||"📦",
+    description:description||"New marketplace product."
+  });
 
-  if (!message) {
-    message = document.createElement("p");
-    message.id = "searchMessage";
-    document.getElementById("market-search")
-      ?.appendChild(message);
-  }
-
-  function updateProducts() {
-    const query = searchInput
-      ? searchInput.value.toLowerCase().trim()
-      : "";
-
-    let visibleCount = 0;
-
-    products.forEach(function (product) {
-      const text = product.textContent.toLowerCase();
-
-      const matchesSearch = text.includes(query);
-
-      const matchesCategory =
-        activeCategory === "All" ||
-        categoryWords[activeCategory].test(text);
-
-      const show = matchesSearch && matchesCategory;
-
-      product.style.display = show ? "" : "none";
-
-      if (show) visibleCount++;
-    });
-
-    message.textContent = visibleCount +
-      " products found";
-  }
-
-  window.searchProducts = updateProducts;
-
-  window.filterCategory = function (category) {
-    activeCategory = category;
-    updateProducts();
-  };
-
-  if (searchInput) {
-    searchInput.addEventListener("input", updateProducts);
-  }
-
-  updateProducts();
-
+  activeCategory="All";
+  document.getElementById("searchInput").value="";
+  document.getElementById("sortSelect").value="default";
+  renderCategories();
+  renderProducts();
+  closeModal("sellerModal");
+  this.reset();
+  alert("Product added to this page!");
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
 });
+
+function closeModal(id){
+  document.getElementById(id).classList.remove("show");
+}
+
+function outsideClose(event,id){
+  if(event.target.id===id) closeModal(id);
+}
+
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+
+renderCategories();
+renderProducts();
+updateCart();
 </script>
 
 </body>
