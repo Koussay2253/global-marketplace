@@ -180,7 +180,56 @@ function renderCart(){
  :'Your cart is empty.';
 }
 
-renderProducts();
+renderProducts(); 
+</script> 
+ 
+<!-- GLOBAL MARKET - SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "kpholuzrtzgrousrlgqg";
+const SUPABASE_KEY = "sb_publishable_FfDP4XlWcVSMy6Bh5FYvPg_kR5U-6mT ";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// تحميل المنتجات من قاعدة البيانات
+async function loadProducts() {
+    const { data, error } = await supabaseClient
+        .from("products")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Products loading error:", error.message);
+        return [];
+    }
+
+    console.log("GLOBAL MARKET products:", data);
+    return data;
+}
+
+// إضافة منتج إلى قاعدة البيانات
+async function saveProduct(product) {
+    const { data, error } = await supabaseClient
+        .from("products")
+        .insert([product])
+        .select();
+
+    if (error) {
+        console.error("Product saving error:", error.message);
+        return null;
+    }
+
+    return data;
+}
+
+// تشغيل تحميل المنتجات
+loadProducts();
 </script>
+<!-- END GLOBAL MARKET CONNECTION -->
+
 </body>
 </html>
