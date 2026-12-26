@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,16 +7,18 @@
 <title>GLOBAL MARKET</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#f4f6fa;color:#17243b}
+body{font-family:Arial,sans-serif;background:#f4f6fa;color:#17243b}
 header{background:#101d36;color:white;padding:20px 5%}
 .logo{font-size:25px;font-weight:bold;color:#ff941f}
 nav{display:flex;gap:15px;flex-wrap:wrap;margin-top:18px}
-nav a{color:white;text-decoration:none}
+nav a{color:white;text-decoration:none;padding:7px}
+nav a:hover{color:#ff941f}
 .container{padding:25px 5%;max-width:1200px;margin:auto}
 .hero{background:#142746;color:white;padding:45px 25px;border-radius:14px;text-align:center}
 .hero h1{font-size:32px;margin-bottom:12px}
 button{background:#ff941f;color:#101d36;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer;margin:5px}
-input,select,textarea{padding:12px;width:100%;border:1px solid #ddd;border-radius:7px;margin:8px 0}
+button:hover{background:#ffc078}
+input,select,textarea{padding:12px;width:100%;border:1px solid #ddd;border-radius:7px;margin:8px 0;font:inherit}
 h2{margin:25px 0 15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
 .card{background:white;padding:15px;border-radius:12px;box-shadow:0 3px 12px #0001}
@@ -23,7 +26,12 @@ h2{margin:25px 0 15px}
 .price{color:#e87800;font-weight:bold;margin:10px 0}
 .panel{background:white;padding:20px;border-radius:12px;margin:20px 0}
 footer{background:#101d36;color:white;text-align:center;padding:25px;margin-top:40px}
-.hidden{display:none}
+.message{padding:10px;margin-top:10px;border-radius:7px;background:#eef2f8}
+.category-btn{background:#142746;color:white}
+.category-btn.active{background:#ff941f;color:#101d36}
+.small-btn{padding:8px 12px}
+#cartList p{padding:9px 0;border-bottom:1px solid #eee}
+.status{font-size:14px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -37,7 +45,7 @@ footer{background:#101d36;color:white;text-align:center;padding:25px;margin-top:
 <a href="#products">Products</a>
 <a href="#sell">Sell</a>
 <a href="#account">My Account</a>
-<a href="#cart">Cart</a>
+<a href="#cart">Cart (<span id="cartCount">0</span>)</a>
 </nav>
 </header>
 
@@ -46,24 +54,26 @@ footer{background:#101d36;color:white;text-align:center;padding:25px;margin-top:
 <section class="hero" id="home">
 <h1>Discover the World of Shopping</h1>
 <p>Buy and Sell Products Around the World</p>
-<input id="search" placeholder="Search for anything..." oninput="renderProducts()">
+<input id="search" placeholder="Search for anything...">
 <button onclick="renderProducts()">Search Products</button>
 </section>
 
 <section id="categories">
 <h2>Explore Categories</h2>
 <div class="grid">
-<div class="card">📱 Electronics</div>
-<div class="card">👕 Fashion</div>
-<div class="card">🏠 Home & Living</div>
-<div class="card">💄 Beauty</div>
-<div class="card">⚽ Sports</div>
-<div class="card">🚗 Automotive</div>
+<button class="category-btn active" onclick="filterCategory('All',this)">🌍 All</button>
+<button class="category-btn" onclick="filterCategory('Electronics',this)">📱 Electronics</button>
+<button class="category-btn" onclick="filterCategory('Fashion',this)">👕 Fashion</button>
+<button class="category-btn" onclick="filterCategory('Home & Living',this)">🏠 Home & Living</button>
+<button class="category-btn" onclick="filterCategory('Beauty',this)">💄 Beauty</button>
+<button class="category-btn" onclick="filterCategory('Sports',this)">⚽ Sports</button>
+<button class="category-btn" onclick="filterCategory('Automotive',this)">🚗 Automotive</button>
 </div>
 </section>
 
 <section id="products">
 <h2>Explore Products</h2>
+<p id="loading" class="status">Connecting to GLOBAL MARKET...</p>
 <div class="grid" id="productList"></div>
 </section>
 
@@ -82,17 +92,17 @@ footer{background:#101d36;color:white;text-align:center;padding:25px;margin-top:
 <option>Automotive</option>
 <option>Other</option>
 </select>
-<input id="productImage" type="url" placeholder="Product image URL">
-<button onclick="addProduct()">Publish Product</button>
-<p id="sellMessage"></p>
+<input id="productImage" type="url" placeholder="Product image HTTPS URL">
+<button id="publishButton" onclick="addProduct()">Publish Product</button>
+<p id="sellMessage" class="message">Complete the fields to publish your product.</p>
 </div>
 </section>
 
 <section id="account">
 <h2>My Account</h2>
 <div class="panel">
-<p>Account registration and secure login will be connected through Supabase.</p>
 <p id="accountStatus">You are browsing as a guest.</p>
+<p class="status">Account registration and secure login will be added in the next stage.</p>
 </div>
 </section>
 
@@ -109,127 +119,225 @@ footer{background:#101d36;color:white;text-align:center;padding:25px;margin-top:
 <p>© 2026 GLOBAL MARKET</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let products=[];
-let cart=[];
+// Keep your existing Supabase credentials here.
+const SUPABASE_URL = "HIDDEN";
+const SUPABASE_KEY = "HIDDEN";
 
-function renderProducts(){
- const q=document.getElementById('search').value.toLowerCase();
- const list=document.getElementById('productList');
- const filtered=products.filter(p=>
- p.name.toLowerCase().includes(q)||
- p.category.toLowerCase().includes(q)
- );
- list.innerHTML=filtered.map((p,i)=>`
- <div class="card">
- <img src="${escapeHTML(p.image)}" alt="Product"
- onerror="this.src='https://placehold.co/400x250?text=Product'">
- <h3>${escapeHTML(p.name)}</h3>
- <p>${escapeHTML(p.description)}</p>
- <p>${escapeHTML(p.category)}</p>
- <p class="price">$${p.price.toFixed(2)}</p>
- <button onclick="addToCart(${products.indexOf(p)})">Add to Cart</button>
- </div>`).join('')||'<p>No products found.</p>';
-}
+let supabaseClient = null;
+let products = [];
+let cart = [];
+let selectedCategory = "All";
 
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
  })[c]);
 }
 
-function addProduct(){
- const name=document.getElementById('productName').value.trim();
- const description=document.getElementById('description').value.trim();
- const price=Number(document.getElementById('productPrice').value);
- const category=document.getElementById('category').value;
- const image=document.getElementById('productImage').value.trim();
-
- if(!name||!description||!image||!Number.isFinite(price)||price<=0){
- document.getElementById('sellMessage').textContent='Please complete all fields with valid information.';
- return;
- }
+function validImage(url){
  try{
- const url=new URL(image);
- if(url.protocol!=='https:')throw new Error();
+  const parsed = new URL(url);
+  return parsed.protocol === "https:";
  }catch{
- document.getElementById('sellMessage').textContent='Please enter a valid HTTPS image URL.';
- return;
+  return false;
  }
- products.push({name,description,price,category,image});
- renderProducts();
- document.getElementById('sellMessage').textContent='Product added to this session!';
- document.getElementById('productName').value='';
- document.getElementById('description').value='';
- document.getElementById('productPrice').value='';
- document.getElementById('productImage').value='';
 }
 
-function addToCart(index){
- cart.push(products[index]);
+function renderProducts(){
+ const q = document.getElementById("search").value.trim().toLowerCase();
+
+ const filtered = products.filter(p=>{
+  const matchesSearch =
+   String(p.name || "").toLowerCase().includes(q) ||
+   String(p.description || "").toLowerCase().includes(q) ||
+   String(p.category || "").toLowerCase().includes(q);
+
+  const matchesCategory =
+   selectedCategory === "All" || p.category === selectedCategory;
+
+  return matchesSearch && matchesCategory;
+ });
+
+ const list = document.getElementById("productList");
+
+ if(!filtered.length){
+  list.innerHTML = "<p>No products found.</p>";
+  return;
+ }
+
+ list.innerHTML = filtered.map(p=>`
+  <div class="card">
+   <img src="${escapeHTML(validImage(p.image) ? p.image : "https://placehold.co/400x250?text=Product")}"
+        alt="Product image"
+        onerror="this.src='https://placehold.co/400x250?text=Product'">
+   <h3>${escapeHTML(p.name)}</h3>
+   <p>${escapeHTML(p.description)}</p>
+   <p>${escapeHTML(p.category)}</p>
+   <p class="price">$${Number(p.price).toFixed(2)}</p>
+   <button onclick="addToCart('${escapeHTML(p.id)}')">Add to Cart</button>
+  </div>
+ `).join("");
+}
+
+function filterCategory(category,button){
+ selectedCategory = category;
+ document.querySelectorAll(".category-btn").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+async function loadProducts(){
+ const loading = document.getElementById("loading");
+
+ if(!supabaseClient){
+  loading.textContent = "Database connection is not configured.";
+  return;
+ }
+
+ loading.textContent = "Loading products...";
+
+ const {data,error} = await supabaseClient
+  .from("products")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  loading.textContent = "Could not load products: " + error.message;
+  console.error(error);
+  return;
+ }
+
+ products = data || [];
+ loading.textContent = products.length
+  ? products.length + " products loaded successfully."
+  : "No products published yet.";
+
+ renderProducts();
+}
+
+async function addProduct(){
+ const name = document.getElementById("productName").value.trim();
+ const description = document.getElementById("description").value.trim();
+ const price = Number(document.getElementById("productPrice").value);
+ const category = document.getElementById("category").value;
+ const image = document.getElementById("productImage").value.trim();
+ const message = document.getElementById("sellMessage");
+ const button = document.getElementById("publishButton");
+
+ if(!name || !description || !image || !Number.isFinite(price) || price<=0){
+  message.textContent = "Please complete all fields with valid information.";
+  return;
+ }
+
+ if(!validImage(image)){
+  message.textContent = "Please enter a valid HTTPS image URL.";
+  return;
+ }
+
+ if(!supabaseClient){
+  message.textContent = "Database is not connected.";
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "Publishing...";
+
+ const {data,error} = await supabaseClient
+  .from("products")
+  .insert([{
+   name:name,
+   description:description,
+   price:price,
+   category:category,
+   image:image
+  }])
+  .select()
+  .single();
+
+ button.disabled = false;
+ button.textContent = "Publish Product";
+
+ if(error){
+  message.textContent = "Publishing failed: " + error.message;
+  console.error(error);
+  return;
+ }
+
+ products.unshift(data);
+ renderProducts();
+
+ document.getElementById("productName").value = "";
+ document.getElementById("description").value = "";
+ document.getElementById("productPrice").value = "";
+ document.getElementById("productImage").value = "";
+
+ message.textContent = "Product published successfully!";
+}
+
+function addToCart(id){
+ const product = products.find(p=>String(p.id)===String(id));
+ if(!product) return;
+
+ cart.push(product);
+ renderCart();
+}
+
+function removeFromCart(index){
+ cart.splice(index,1);
  renderCart();
 }
 
 function renderCart(){
- const total=cart.reduce((sum,p)=>sum+p.price,0);
- document.getElementById('cartList').innerHTML=
- cart.length
- ?cart.map(p=>`<p>${escapeHTML(p.name)} — $${p.price.toFixed(2)}</p>`).join('')+
- `<h3>Total: $${total.toFixed(2)}</h3>`
- :'Your cart is empty.';
+ document.getElementById("cartCount").textContent = cart.length;
+
+ const total = cart.reduce((sum,p)=>sum+Number(p.price),0);
+ const list = document.getElementById("cartList");
+
+ if(!cart.length){
+  list.textContent = "Your cart is empty.";
+  return;
+ }
+
+ list.innerHTML = cart.map((p,i)=>`
+  <p>
+   ${escapeHTML(p.name)} — $${Number(p.price).toFixed(2)}
+   <button class="small-btn" onclick="removeFromCart(${i})">Remove</button>
+  </p>
+ `).join("") +
+ `<h3>Total: $${total.toFixed(2)}</h3>`;
 }
 
-renderProducts(); 
-</script> 
- 
-<!-- GLOBAL MARKET - SUPABASE CONNECTION -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+document.getElementById("search").addEventListener("input",renderProducts);
 
-<script>
-const SUPABASE_URL = "kpholuzrtzgrousrlgqg";
-const SUPABASE_KEY = "sb_publishable_FfDP4XlWcVSMy6Bh5FYvPg_kR5U-6mT ";
+async function startMarket(){
+ try{
+  if(!window.supabase){
+   document.getElementById("loading").textContent = "Supabase library failed to load.";
+   return;
+  }
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+  if(SUPABASE_URL==="https://kpholuzrtzgrousrlgqg.supabase.co/rest/v1/" || SUPABASE_KEY==="sb_publishable_FfDP4XlWcVSMy6Bh5FYvPg_kR5U-6mT"){
+   document.getElementById("loading").textContent = "Please configure your Supabase URL and Publishable Key.";
+   return;
+  }
 
-// تحميل المنتجات من قاعدة البيانات
-async function loadProducts() {
-    const { data, error } = await supabaseClient
-        .from("products")
-        .select("*")
-        .order("created_at", { ascending: false });
+  supabaseClient = window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_KEY
+  );
 
-    if (error) {
-        console.error("Products loading error:", error.message);
-        return [];
-    }
-
-    console.log("GLOBAL MARKET products:", data);
-    return data;
+  await loadProducts();
+ }catch(error){
+  document.getElementById("loading").textContent = "Connection error: " + error.message;
+  console.error(error);
+ }
 }
 
-// إضافة منتج إلى قاعدة البيانات
-async function saveProduct(product) {
-    const { data, error } = await supabaseClient
-        .from("products")
-        .insert([product])
-        .select();
-
-    if (error) {
-        console.error("Product saving error:", error.message);
-        return null;
-    }
-
-    return data;
-}
-
-// تشغيل تحميل المنتجات
-loadProducts();
+startMarket();
 </script>
-<!-- END GLOBAL MARKET CONNECTION -->
-
 </body>
 </html>
